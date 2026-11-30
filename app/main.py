@@ -1,23 +1,22 @@
 
-# Import the FastAPI class from the fastapi package.
+# Import FastAPI to create our application.
 from fastapi import FastAPI
 
-# Create an instance of the FastAPI application.
-# This object will manage our API routes and application settings.
+# Import application settings.
+from app.config import APP_NAME, APP_VERSION, APP_DESCRIPTION
+
+# Import our routers.
+from app.routers import home, trips
+
+# Create the main FastAPI application.
 app = FastAPI(
-    title="AI Travel Planner",
-    description="An intelligent travel planning application",
-    version="1.0.0"
+    title=APP_NAME,
+    description=APP_DESCRIPTION,
+    version=APP_VERSION
 )
 
+# Connect the homepage router.
+app.include_router(home.router)
 
-# GET is an HTTP method used to retrieve information.
-# "/" represents the root URL of our application.
-@app.get("/")
-def home():
-    # Return a Python dictionary.
-    # FastAPI automatically converts it into a JSON response.
-    return {
-        "message": "Welcome to AI Travel Planner!",
-        "status": "Application is running"
-    }
+# Connect the trips router.
+app.include_router(trips.router, prefix="/trips", tags=["Trips"])
