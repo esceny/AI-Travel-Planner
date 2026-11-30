@@ -1,13 +1,11 @@
 
-# Import APIRouter to create a separate group of endpoints.
 from fastapi import APIRouter
 
-# Create a router for all trip-related operations.
+# Create a router for trip-related endpoints.
 router = APIRouter()
 
 
-# Temporary test endpoint.
-# This will help us check whether our trips router works.
+# Retrieve all trips.
 @router.get("/")
 def get_trips():
 

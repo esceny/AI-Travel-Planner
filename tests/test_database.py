@@ -1,17 +1,25 @@
 
-# Import the database connection function.
-from app.database.connection import get_db_connection
+# Import FastAPI's dependency function.
+from app.database.dependencies import get_db
 
 
-# Test whether Python can connect to MySQL.
-def test_database_connection():
+# Test whether the database dependency provides a working connection.
+def test_database_dependency():
 
-    connection = get_db_connection()
+    # Get the database connection from the generator.
+    db = get_db()
 
-    # Check whether the connection was successful.
+    # Start the generator and receive the connection.
+    connection = next(db)
+
+    # Check that the connection is active.
     assert connection.is_connected() is True
 
-    print("MySQL database connected successfully!")
+    # Finish the generator, which triggers the finally block.
+    try:
+        next(db)
+    except StopIteration:
+        pass
 
-    # Always close the connection after testing.
-    connection.close()
+    # Check that the connection has been closed.
+    assert connection.is_connected() is False

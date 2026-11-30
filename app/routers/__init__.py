@@ -1,26 +1,27 @@
 
-#CENTRAL ROUTER
-""""
-What does this file do?
-Think of each router as a separate department:
-- home.py handles the homepage.
-- trips.py handles trip-related endpoints.
-- health.py checks whether the backend is running.
-- __init__.py brings these departments together under one central router.
-"""""
+# CENTRAL ROUTER
+#
+# This file combines all application routers into one.
+#
+# home.py   -> Homepage
+# trips.py  -> Trip-related endpoints
+# health.py -> Backend health check
+# users.py  -> User-related endpoints
 
-
-
-# Import FastAPI's router system.
 from fastapi import APIRouter
 
-# Import all the individual application routers.
-from app.routers import home, trips, health
+# Import each router module explicitly.
+import app.routers.home as home
+import app.routers.trips as trips
+import app.routers.health as health
+import app.routers.users as users
 
-# Create one central router for the application.
+
+# Create the central router.
 api_router = APIRouter()
 
-# Register the home router.
+
+# Register the homepage router.
 api_router.include_router(home.router)
 
 # Register the trips router.
@@ -35,4 +36,11 @@ api_router.include_router(
     health.router,
     prefix="/health",
     tags=["Health"]
+)
+
+# Register the users router.
+api_router.include_router(
+    users.router,
+    prefix="/users",
+    tags=["Users"]
 )
