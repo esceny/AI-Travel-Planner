@@ -4,8 +4,8 @@ from fastapi import FastAPI
 # Import application settings.
 from app.config import APP_NAME, APP_VERSION, APP_DESCRIPTION
 
-# Import all application routers.
-from app.routers import home, trips, health
+# Import the central router.
+from app.routers import api_router
 
 # Create the FastAPI application.
 app = FastAPI(
@@ -14,7 +14,5 @@ app = FastAPI(
     version=APP_VERSION
 )
 
-# Register application routers.
-app.include_router(home.router)
-app.include_router(trips.router, prefix="/trips", tags=["Trips"])
-app.include_router(health.router, prefix="/health", tags=["Health"])
+# Register all application endpoints through one central router.
+app.include_router(api_router)
