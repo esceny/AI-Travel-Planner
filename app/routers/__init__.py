@@ -15,6 +15,7 @@ import app.routers.home as home
 import app.routers.trips as trips
 import app.routers.health as health
 import app.routers.users as users
+import app.routers.auth as auth
 
 
 # Create the central router.
@@ -43,4 +44,10 @@ api_router.include_router(
     users.router,
     prefix="/users",
     tags=["Users"]
+)
+# Register the authentication router.
+api_router.include_router(
+    auth.router,
+    prefix="/auth",
+    tags=["Authentication"]
 )
